@@ -1,0 +1,18 @@
+services:
+  # Qdrant vector database — used to develop/test the aivecstore_qdrant backend.
+  # Reachable from the webserver container at http://qdrant:6333 (and from the host at 127.0.0.1:6333 only).
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "127.0.0.1:6333:6333"
+  # PostgreSQL + pgvector — used to develop/test the aivecstore_postgres backend.
+  # Reachable from the webserver at pgvector:5432 (host 127.0.0.1:5433 only). Separate from the Moodle db.
+  pgvector:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: vectors
+      POSTGRES_USER: vectors
+      POSTGRES_PASSWORD: vectors
+    ports:
+      - "127.0.0.1:5433:5432"
+
